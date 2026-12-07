@@ -262,7 +262,7 @@
   .todo-item.done .todo-text{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--line-strong)}
   .todo-item.done .todo-text small{text-decoration:none}
   .todo-del{
-    background:none;border:0;color:#9aa79d;font-size:1.1rem;line-height:1;cursor:pointer;
+    background:none;border:0;color:var(--muted);font-size:1.1rem;line-height:1;cursor:pointer;
     padding:.15rem .25rem;border-radius:6px;flex:0 0 auto;
   }
   .todo-del:hover{color:var(--clay);background:var(--clay-soft)}
@@ -271,7 +271,7 @@
     flex:1;min-width:0;border:1px solid var(--line-strong);background:#fff;border-radius:999px;
     padding:.65rem 1rem;font:inherit;font-size:.9rem;color:var(--ink);
   }
-  .todo-add input::placeholder{color:#93a094}
+  .todo-add input::placeholder{color:#6b776d}
   .todo-add .btn{padding:.6rem 1.1rem;font-size:.86rem;border-radius:999px}
   .todo-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;margin-top:.85rem;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
   .todo-actions{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
@@ -583,9 +583,9 @@
               <circle cx="470" cy="380" r="100" fill="none" stroke="#DDE3DA" stroke-width="1" stroke-dasharray="3 7"/>
               <circle cx="470" cy="380" r="200" fill="none" stroke="#DDE3DA" stroke-width="1" stroke-dasharray="3 7"/>
               <circle cx="470" cy="380" r="300" fill="none" stroke="#C8D2C6" stroke-width="1.2" stroke-dasharray="3 7"/>
-              <text x="400" y="455" font-size="13" fill="#7E8A80" text-anchor="middle">20 км</text>
-              <text x="330" y="524" font-size="13" fill="#7E8A80" text-anchor="middle">40 км</text>
-              <text x="258" y="594" font-size="13" fill="#7E8A80" text-anchor="middle">60 км</text>
+              <text x="400" y="455" font-size="13" fill="#5C6A60" text-anchor="middle">20 км</text>
+              <text x="330" y="524" font-size="13" fill="#5C6A60" text-anchor="middle">40 км</text>
+              <text x="258" y="594" font-size="13" fill="#5C6A60" text-anchor="middle">60 км</text>
 
               <path class="route-back" d="M512 122 L470 380" pathLength="1000"/>
               <path class="route-line" d="M470 380 L378 358 L600 150 L512 122" pathLength="1000"/>
@@ -597,7 +597,7 @@
                 <path d="M948 30 l7 16 h-14 z" fill="#C8D2C6"/>
                 <path d="M948 46 v10" stroke="#C8D2C6" stroke-width="1.4"/>
               </g>
-              <text x="948" y="74" font-size="13" fill="#7E8A80" text-anchor="middle">С</text>
+              <text x="948" y="74" font-size="13" fill="#5C6A60" text-anchor="middle">С</text>
             </svg>
 
             <button class="pin" type="button" data-route="1" style="left:37.8%;top:49.7%"
