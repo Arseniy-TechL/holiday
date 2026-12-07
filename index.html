@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выходные в 60 км: маршрут на субботу для семьи с детьми</title>
+<meta name="description" content="Маршрут выходного дня в радиусе 60 км от Москвы для семей с детьми 5–10 лет: карта 12 локаций, тайминг на субботу, смета на семью и результаты опроса.">
+<meta name="theme-color" content="#F2F4EF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://arseniy-techl.github.io/holiday/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Выходные в 60 км: маршрут на субботу для семьи с детьми">
+<meta property="og:description" content="Один выходной, три точки и понятная сумма: маршрут, карта 12 локаций, смета и сборы на субботу.">
+<meta property="og:url" content="https://arseniy-techl.github.io/holiday/">
+<style>
+  :root{
+    --bg:#F2F4EF;
+    --surface:#FFFFFF;
+    --ink:#16201A;
+    --muted:#5C6A60;
+    --line:#DDE3DA;
+    --line-strong:#C8D2C6;
+    --moss:#2B5B42;
+    --moss-soft:#E7EEE5;
+    --clay:#B65A34;
+    --clay-soft:#F8EBE3;
+    --radius:16px;
+    --wrap:1120px;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  h1,h2,h3,h4{margin:0;font-weight:640;letter-spacing:-.02em;line-height:1.1}
+  p{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  .wrap{width:min(100% - 2.5rem,var(--wrap));margin-inline:auto}
+  section{padding:clamp(2.4rem,5vw,4rem) 0}
+  section + section{border-top:1px solid var(--line)}
+  .lede{color:var(--muted);max-width:56ch}
+  h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+  h2 + .lede{margin-top:.7rem}
+
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:99}
+  .skip:focus{left:1rem;top:.6rem}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(242,244,239,.88);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{display:flex;align-items:center;gap:1.5rem;height:60px}
+  .brand{display:flex;align-items:baseline;gap:.5rem;text-decoration:none;font-weight:680;letter-spacing:-.03em;font-size:1.05rem}
+  .brand span{color:var(--muted);font-weight:500;font-size:.82rem;letter-spacing:.02em}
+  nav.top{margin-left:auto;display:flex;gap:1.15rem;font-size:.85rem}
+  nav.top a{text-decoration:none;color:var(--muted);padding:.2rem 0;border-bottom:1px solid transparent}
+  nav.top a:hover{color:var(--ink);border-bottom-color:var(--line-strong)}
+  nav.top a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--clay)}
+  .nav-toggle{
+    display:none;margin-left:auto;width:44px;height:44px;padding:0;
+    border:1px solid var(--line-strong);border-radius:50%;background:transparent;
+    align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .nav-toggle:hover{border-color:var(--moss);background:var(--moss-soft)}
+  .nav-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s ease,opacity .2s ease}
+  header.site.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.site.nav-open .nav-toggle span:nth-child(2){opacity:0}
+  header.site.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:820px){
+    .nav-toggle{display:inline-flex}
+    nav.top{
+      display:none;position:absolute;left:0;right:0;top:60px;margin:0;
+      flex-direction:column;gap:0;padding:.35rem 1.25rem 1rem;
+      background:var(--surface);border-bottom:1px solid var(--line);
+      box-shadow:0 18px 30px -24px rgba(22,32,26,.35);
+    }
+    header.site.nav-open nav.top{display:flex}
+    nav.top a{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+    nav.top a:last-child{border-bottom:0}
+    nav.top a[aria-current="true"]{color:var(--clay)}
+  }
+
+  /* hero */
+  .hero{padding:clamp(2.2rem,5vw,3.6rem) 0 clamp(1.8rem,4vw,2.6rem)}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:end}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+  h1{font-size:clamp(2.1rem,5.4vw,3.55rem);letter-spacing:-.035em;line-height:1.02;max-width:15ch}
+  h1 em{font-style:normal;color:var(--clay)}
+  .hero p{margin-top:1.2rem;max-width:46ch;color:var(--muted);font-size:1.02rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.72rem 1.15rem;border-radius:999px;border:1px solid var(--moss);
+    background:var(--moss);color:#fff;text-decoration:none;font-size:.9rem;font-weight:560;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .btn:hover{background:#21492f;border-color:#21492f}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn.ghost:hover{background:#fff;border-color:var(--moss)}
+  .hero-side{border-left:1px solid var(--line);padding-left:clamp(1rem,2.5vw,1.8rem);display:grid;gap:1rem}
+  .fact{display:flex;gap:.85rem;align-items:baseline}
+  .fact b{font-size:1.35rem;font-weight:660;letter-spacing:-.03em;min-width:5.4rem}
+  .fact span{font-size:.86rem;color:var(--muted);line-height:1.35}
+
+  /* problem */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem)}
+  .quote{font-size:1.18rem;line-height:1.45;letter-spacing:-.01em;max-width:34ch}
+  .quote b{color:var(--clay);font-weight:620}
+  .stats3{display:grid;gap:1.1rem;align-content:start}
+  .stat{border-top:1px solid var(--line);padding-top:.75rem}
+  .stat b{display:block;font-size:1.9rem;letter-spacing:-.035em;line-height:1}
+  .stat small{display:block;margin-top:.35rem;color:var(--muted);font-size:.84rem;line-height:1.4}
+
+  /* map */
+  .map-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;margin-bottom:1.4rem}
+  .map-layout{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(1rem,2.5vw,1.8rem);align-items:start}
+  .map-shell{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem}
+  .map-canvas{position:relative;aspect-ratio:1000/720;width:100%}
+  .map-canvas svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .pin{
+    position:absolute;transform:translate(-50%,-50%);
+    width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#fff;border:1px solid var(--line-strong);
+    font-size:.72rem;font-weight:600;font-family:var(--mono);
+    cursor:pointer;padding:0;
+    transition:background .15s ease,color .15s ease,border-color .15s ease,transform .15s ease,opacity .2s ease;
+    box-shadow:0 1px 2px rgba(22,32,26,.08);
+    touch-action:manipulation;
+  }
+  .pin::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+  .pin:hover{transform:translate(-50%,-50%) scale(1.12);border-color:var(--moss)}
+  .pin[data-route="1"]{border-color:var(--clay);color:var(--clay)}
+  .pin[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);transform:translate(-50%,-50%) scale(1.14)}
+  .map-shell.route-on .pin[data-route="0"]{opacity:.34}
+  .map-shell.route-on .pin[data-route="0"]:hover{opacity:.8}
+  .route-line,.route-back{fill:none;stroke:var(--clay);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .9s ease;pointer-events:none}
+  .route-back{stroke-width:1.8;stroke-dasharray:6 7;stroke-dashoffset:0;opacity:0;transition:opacity .5s ease .5s}
+  .map-shell.route-on .route-line{stroke-dashoffset:0}
+  .map-shell.route-on .route-back{opacity:.55}
+  .map-foot{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;font-size:.74rem;color:var(--muted);letter-spacing:.01em}
+  .toggle{
+    background:transparent;border:1px solid var(--line-strong);border-radius:999px;
+    padding:.5rem .95rem;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .toggle:hover{border-color:var(--moss)}
+  .toggle[aria-pressed="true"]{background:var(--clay-soft);border-color:var(--clay);color:#8c4423}
+  .toggle .dotline{width:22px;height:2px;background:currentColor;border-radius:2px}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;scroll-margin-top:76px}
+  .panel .tag{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem}
+  .panel .tag.route{color:#8c4423;border-color:#e5c3ae;background:var(--clay-soft)}
+  .panel h3{font-size:1.3rem;margin-top:.75rem;letter-spacing:-.03em}
+  .panel .sub{color:var(--muted);font-size:.86rem;margin-top:.3rem}
+  .panel dl{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;margin:1.1rem 0 0}
+  .panel dt{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .panel dd{margin:.15rem 0 0;font-size:.95rem;font-weight:560}
+  .panel .why{border-top:1px solid var(--line);margin-top:1.15rem;padding-top:.9rem;font-size:.9rem;color:var(--muted)}
+  @media (min-width:901px){.panel{position:sticky;top:78px}}
+
+  /* timeline */
+  .route-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
+  .route-head>div:first-child{min-width:0;flex:1 1 420px}
+  .route-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin-left:auto}
+  .btn.small{padding:.55rem .95rem;font-size:.82rem;min-height:40px}
+  .tl{margin-top:1.8rem;border-top:1px solid var(--line)}
+  .tl-row{display:grid;grid-template-columns:5.2rem 1.6rem 1fr;gap:.4rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:start}
+  .tl-time{font-family:var(--mono);font-size:.82rem;color:var(--muted);padding-top:.15rem;white-space:nowrap}
+  .tl-mark{display:grid;place-items:center;padding-top:.35rem}
+  .tl-mark i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);display:block}
+  .tl-row.stop .tl-mark i{width:10px;height:10px;background:var(--clay);box-shadow:0 0 0 3px var(--clay-soft)}
+  .tl-row.move .tl-time,.tl-row.move .tl-body{color:var(--muted)}
+  .tl-body h4{font-size:1rem;font-weight:600;letter-spacing:-.01em}
+  .tl-body p{font-size:.88rem;color:var(--muted);margin-top:.2rem;max-width:62ch}
+  .route-total{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.3rem;font-size:.86rem;color:var(--muted)}
+  .route-total b{color:var(--ink);font-weight:600}
+  .note{margin-top:1.1rem;background:var(--moss-soft);border-radius:12px;padding:.85rem 1rem;font-size:.86rem;color:#25472f;max-width:64ch}
+
+  /* budget */
+  .budget-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-top:1.8rem}
+  .calc{display:grid;gap:.6rem;max-width:22rem}
+  .calc-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.6rem .8rem}
+  .calc-row span{font-size:.92rem}
+  .stepper{display:flex;align-items:center;gap:.1rem}
+  .stepper button{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;
+    cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .stepper button:hover{border-color:var(--moss);background:var(--moss-soft)}
+  .stepper button:disabled{opacity:.4;cursor:not-allowed}
+  .stepper output{min-width:2.2rem;text-align:center;font-family:var(--mono);font-size:.95rem}
+  .hintline{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+
+  .receipt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;font-family:var(--mono);font-size:.86rem;max-width:26rem}
+  .receipt .rh{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:.7rem;border-bottom:1px dashed var(--line-strong)}
+  .receipt .line{display:flex;align-items:baseline;gap:.4rem;padding:.42rem 0}
+  .receipt .line .dots{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px)}
+  .receipt .line .val{white-space:nowrap}
+  .receipt .line small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:0}
+  .receipt .total{border-top:1px dashed var(--line-strong);margin-top:.5rem;padding-top:.75rem;display:flex;justify-content:space-between;align-items:baseline}
+  .receipt .total span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .receipt .total b{font-size:1.5rem;letter-spacing:-.02em}
+  .receipt .verdict{margin-top:.9rem;font-size:.8rem;font-family:var(--sans);color:var(--muted);line-height:1.45}
+
+  /* day report */
+  .day-head{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;margin-top:1.7rem}
+  .day-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;border-left:1px solid var(--line);padding-left:1.3rem}
+  .day-kpis b{display:block;font-size:1.3rem;letter-spacing:-.03em;line-height:1.1}
+  .day-kpis small{display:block;color:var(--muted);font-size:.76rem;line-height:1.35;margin-top:.25rem}
+  .ledger{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.3rem 1.15rem 1.15rem}
+  .ledger-head{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.9rem 0 .5rem;border-bottom:1px dashed var(--line-strong)}
+  .ledger-list{list-style:none;margin:0;padding:0}
+  .led-item{display:grid;grid-template-columns:3.4rem 1fr auto;gap:.15rem .8rem;padding:.6rem 0;border-bottom:1px solid var(--line);align-items:start}
+  .led-item:last-child{border-bottom:0}
+  .led-time{font-family:var(--mono);font-size:.78rem;color:var(--muted);padding-top:.08rem}
+  .led-body b{display:block;font-size:.92rem;font-weight:560;line-height:1.3}
+  .led-body small{display:block;font-size:.76rem;color:var(--muted);line-height:1.35}
+  .led-sum{font-family:var(--mono);font-size:.88rem;text-align:right;white-space:nowrap}
+  .led-sum small{display:block;font-family:var(--sans);font-size:.68rem;color:var(--muted);margin-top:.12rem}
+  .led-item.move .led-body b{font-weight:500;color:#48564c}
+  .ledger .verdict{margin-top:1rem;font-size:.84rem;color:var(--muted);line-height:1.45}
+
+  /* checklist */
+  .todo-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.15rem,3vw,1.9rem)}
+  .todo-head{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .todo-progress{font-family:var(--mono);font-size:.9rem;color:var(--muted);white-space:nowrap;padding-top:.35rem}
+  .todo-progress b{color:var(--ink);font-size:1.15rem}
+  .todo-track{height:4px;background:#E4EAE2;border-radius:3px;margin:1.15rem 0 .2rem;overflow:hidden}
+  .todo-track i{display:block;height:100%;width:0;background:var(--moss);transition:width .25s ease}
+  .todo-list{list-style:none;margin:.35rem 0 0;padding:0}
+  .todo-item{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px solid var(--line);min-height:46px}
+  .todo-item:last-child{border-bottom:0}
+  .todo-item input{
+    appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:0 0 auto;margin:.15rem 0 0;
+    border:1.5px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .todo-item input:hover{border-color:var(--moss)}
+  .todo-item input:checked{background:var(--moss);border-color:var(--moss)}
+  .todo-item input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .todo-text{font-size:.93rem;line-height:1.4;cursor:pointer;flex:1}
+  .todo-text small{display:block;color:var(--muted);font-size:.76rem;margin-top:.1rem}
+  .todo-item.done .todo-text{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--line-strong)}
+  .todo-item.done .todo-text small{text-decoration:none}
+  .todo-del{
+    background:none;border:0;color:#9aa79d;font-size:1.1rem;line-height:1;cursor:pointer;
+    padding:.15rem .25rem;border-radius:6px;flex:0 0 auto;
+  }
+  .todo-del:hover{color:var(--clay);background:var(--clay-soft)}
+  .todo-add{display:flex;gap:.5rem;margin-top:1.05rem}
+  .todo-add input{
+    flex:1;min-width:0;border:1px solid var(--line-strong);background:#fff;border-radius:999px;
+    padding:.65rem 1rem;font:inherit;font-size:.9rem;color:var(--ink);
+  }
+  .todo-add input::placeholder{color:#93a094}
+  .todo-add .btn{padding:.6rem 1.1rem;font-size:.86rem;border-radius:999px}
+  .todo-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;margin-top:.85rem;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+  .todo-actions{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+  .linkbtn{background:none;border:0;padding:.35rem 0;color:var(--muted);font-size:.78rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+  .linkbtn:hover{color:var(--ink)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* locations */
+  .filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 1.1rem;align-items:center}
+  .chip{
+    border:1px solid var(--line-strong);background:transparent;border-radius:999px;
+    padding:.42rem .9rem;font-size:.84rem;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .chip:hover{border-color:var(--moss)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .count{font-size:.78rem;color:var(--muted);margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
+  .loc{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:.95rem 1rem 1rem;display:flex;flex-direction:column;gap:.5rem;
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .loc:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .loc[hidden]{display:none}
+  .loc-top{display:flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .loc-top .num{font-family:var(--mono);letter-spacing:0}
+  .loc-top .badge{margin-left:auto;color:#8c4423;background:var(--clay-soft);border-radius:999px;padding:.1rem .5rem;letter-spacing:.04em}
+  .loc h3{font-size:1.05rem;letter-spacing:-.025em;line-height:1.2}
+  .loc .meta{font-size:.8rem;color:var(--muted)}
+  .loc .txt{font-size:.86rem;color:#3c4a41;line-height:1.45}
+  .loc dl{margin:auto 0 0;padding-top:.75rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .loc dt{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .loc dd{margin:.1rem 0 0;font-size:.86rem;font-weight:560}
+
+  /* survey */
+  .survey-top{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.7rem}
+  .kpi{border-top:2px solid var(--ink);padding-top:.8rem}
+  .kpi b{display:block;font-size:2rem;letter-spacing:-.04em;line-height:1}
+  .kpi small{display:block;margin-top:.4rem;color:var(--muted);font-size:.82rem;line-height:1.4}
+  .bar{height:4px;background:var(--line);border-radius:2px;margin-top:.85rem;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--clay);border-radius:2px}
+  .table-tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:2rem 0 .8rem}
+  .table-tools h3{font-size:1.05rem;margin-right:auto}
+  .table-tools .count{margin-left:0}
+  .table-cap{font-size:.78rem;color:var(--muted);margin-bottom:.55rem}
+  .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);max-height:420px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  table{border-collapse:collapse;width:100%;font-size:.85rem}
+  th,td{padding:.55rem .75rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th{position:sticky;top:0;background:#FAFBF8;z-index:1;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  tbody tr:hover{background:#FAFBF8}
+  tbody tr[hidden]{display:none}
+  td.num{font-family:var(--mono);color:var(--muted);width:2.5rem}
+  td.money{font-family:var(--mono);text-align:right}
+  .yes{color:var(--moss);font-weight:560}
+  .no{color:var(--clay);font-weight:560}
+  th:nth-child(6),td:nth-child(6){text-align:right}
+  .table-note{margin-top:.7rem;font-size:.78rem;color:var(--muted);max-width:70ch}
+
+  footer{border-top:1px solid var(--line);padding:2.4rem 0 3rem;color:var(--muted);font-size:.82rem}
+  footer a{color:var(--muted);text-underline-offset:2px}
+  footer a:hover{color:var(--ink)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+  footer h4{font-size:.82rem;color:var(--ink);letter-spacing:.02em;margin-bottom:.5rem}
+  footer p{line-height:1.55}
+  footer ul{margin:0;padding-left:1.1rem;line-height:1.7}
+  .sig{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,12px);background:var(--ink);color:#fff;
+    font-size:.84rem;line-height:1.3;padding:.65rem 1rem;border-radius:999px;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.45);opacity:0;pointer-events:none;z-index:100;
+    transition:opacity .18s ease,transform .18s ease;max-width:calc(100vw - 2rem);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;align-items:start}
+    .hero-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:1.2rem;grid-template-columns:repeat(3,1fr);gap:.8rem}
+    .fact{flex-direction:column;gap:.15rem}
+    .fact b{font-size:1.15rem;min-width:0}
+    .two,.map-layout,.budget-layout{grid-template-columns:1fr}
+    .day-head{grid-template-columns:1fr;gap:1.1rem}
+    .day-kpis{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:1rem;grid-template-columns:1fr 1fr;gap:.9rem 1.2rem}
+    .day-kpis b{font-size:1.2rem}
+    .survey-top{grid-template-columns:1fr;gap:1rem}
+    .foot-grid{grid-template-columns:1fr}
+    .pin{width:26px;height:26px;font-size:.66rem}
+    .btn{padding:.8rem 1.25rem}
+    .btn.small{padding:.7rem 1rem;min-height:44px}
+    .chip{min-height:40px;padding:.5rem 1rem}
+    .linkbtn{min-height:44px}
+    .stepper button{width:42px;height:42px;font-size:1.1rem}
+    .toggle{min-height:44px}
+    .todo-add .btn{min-height:44px}
+  }
+  @media (max-width:640px){
+    .map-shell{margin-inline:calc(50% - 50vw);width:100vw;border-radius:0;border-left:0;border-right:0;padding:.35rem 0}
+    .map-canvas{aspect-ratio:1000/720}
+    .map-foot{padding:0 .9rem}
+    .table-wrap{max-height:none}
+    thead th{position:static}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{width:min(100% - 2rem,var(--wrap))}
+    .brand span{display:none}
+    .hero-side{grid-template-columns:1fr;gap:.55rem}
+    .fact{flex-direction:row;align-items:baseline;gap:.7rem}
+    .fact b{font-size:1.25rem;min-width:5.2rem}
+    nav.top{padding-inline:1rem}
+    .route-tools{width:100%}
+    .route-tools .btn{flex:1 1 auto;justify-content:center}
+    .receipt{max-width:none}
+    .calc{max-width:none}
+    .tl-row{grid-template-columns:4.4rem 1.2rem 1fr;gap:.3rem .6rem}
+    th,td{padding:.5rem .6rem}
+    table{font-size:.8rem}
+    .table-wrap th:first-child,.table-wrap td:first-child{display:none}
+    .ledger{padding:.3rem .9rem 1rem}
+    .led-item{grid-template-columns:3.1rem 1fr auto;gap:.1rem .6rem}
+    .led-body b{font-size:.88rem}
+    .led-sum{font-size:.82rem}
+    .todo-card{border-radius:16px}
+    .todo-add{flex-wrap:nowrap}
+    .todo-add .btn{padding:.6rem .9rem}
+    .section,section{padding:clamp(1.9rem,7vw,2.6rem) 0}
+  }
+  @media (max-width:380px){
+    .brand{font-size:.98rem}
+    .hero h1{font-size:1.95rem}
+    .route-tools .btn{flex-basis:100%}
+    .day-kpis{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  @page{margin:12mm}
+  @media print{
+    body{background:#fff;color:#000;font-size:10pt}
+    .skip,.nav-toggle,header.site,.hero .actions,.route-tools,.toggle,.panel,.filters,.count,.todo-add,.todo-foot,.todo-del,.toast{display:none!important}
+    .table-tools .chip{display:none!important}
+    .wrap{width:100%}
+    section{padding:.9rem 0;border-top:1px solid #ddd;scroll-margin:0}
+    .hero{padding:.2rem 0 1rem}
+    .hero-grid{display:block}
+    .hero-side{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border:0;padding:0;margin-top:1rem}
+    .fact{flex-direction:row;align-items:baseline}
+    .fact b{font-size:1rem;min-width:auto}
+    .two,.budget-layout{display:block}
+    .stats3{margin-top:1rem;grid-template-columns:1fr 1fr}
+    .map-layout{grid-template-columns:1fr}
+    .map-shell{border:0;padding:0}
+    .map-canvas{max-width:155mm;margin-inline:auto}
+    .pin{box-shadow:none}
+    .ledger,.receipt,.todo-card,.loc,.tl-row,.led-item,.kpi,.stat{break-inside:avoid}
+    .receipt{max-width:none}
+    .calc{display:none}
+    .grid{grid-template-columns:1fr 1fr}
+    .table-wrap{max-height:none;overflow:visible;border:1px solid #ccc}
+    thead th{position:static}
+    tbody tr:hover{background:transparent}
+    a{color:#000;text-decoration:none}
+    footer{padding-top:1rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="site" id="siteHeader">
+  <div class="wrap topbar">
+    <a class="brand" href="#top">Выходные<b>·</b>60 <span>маршруты выходного дня</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="top" id="siteNav" aria-label="Разделы страницы">
+      <a href="#route">Маршрут</a>
+      <a href="#map">Карта</a>
+      <a href="#locations">12 локаций</a>
+      <a href="#budget">Смета</a>
+      <a href="#checklist">Сборы</a>
+      <a href="#survey">Опрос</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Москва и область · радиус 60 км · <span data-sat>ближайшая суббота</span></p>
+        <h1>Один выходной. Три точки. <em>Понятная сумма.</em></h1>
+        <p>Маршрут на субботу для семей с детьми 5–10 лет: что посмотреть, сколько ехать, где поесть и во сколько всё это обойдётся. Без десятка вкладок и калькулятора в телефоне.</p>
+        <div class="actions">
+          <a class="btn" href="#route">Посмотреть маршрут</a>
+          <a class="btn ghost" href="#budget">Собрать смету</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="fact"><b>12</b><span>локаций в радиусе 60 км — усадьбы, фермы, парки, музеи</span></div>
+        <div class="fact"><b>4 000 ₽</b><span>смета поездки на семью из трёх человек</span></div>
+        <div class="fact"><b>74%</b><span>родителей не знают заранее стоимость поездки</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="wrap two">
+      <div>
+        <h2>Пятница, 22:00. Родители листают карты — и остаются дома</h2>
+        <p class="lede" style="margin-top:1.1rem">Впереди два свободных дня, но поездка не складывается: в соцсетях десятки разрозненных постов, у каждой точки свой сайт, а бензин, билеты, обед и парковку приходится считать вручную. Итог непонятен — и семья выбирает диван или привычное место.</p>
+        <p class="quote" style="margin-top:1.6rem">«Хотим поехать, но <b>не понимаем, сколько это стоит</b> и что мы получим за эти деньги».</p>
+      </div>
+      <div class="stats3">
+        <div class="stat"><b>17 из 23</b><small>не знают заранее, во сколько обойдётся поездка</small></div>
+        <div class="stat"><b>15 из 23</b><small>поехали бы, если бы увидели готовую смету</small></div>
+        <div class="stat"><b>3 000–3 500 ₽</b><small>средний бюджет, который семьи называют комфортным</small></div>
+        <div class="stat"><b>3 точки</b><small>можно связать в один короткий маршрут за день</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <section id="route">
+    <div class="wrap">
+      <div class="route-head">
+        <div>
+          <h2>Маршрут на субботу: усадьба → этнопарк → ферма</h2>
+          <p class="lede" style="margin-top:.7rem">Поездка на <span data-sat>ближайшую субботу</span>. Три точки выбраны по анкетам: Архангельское назвали 12 человек, «Кочевника» — 10, «Российских альпак» — 9. Выезд в 08:30, возвращение около 19:20.</p>
+        </div>
+        <div class="route-tools" role="group" aria-label="Действия с маршрутом">
+          <button class="btn small" type="button" id="icsBtn">В календарь</button>
+          <a class="btn ghost small" href="https://yandex.ru/maps/?rtext=55.755800%2C37.617300~55.788584%2C37.285934~56.241263%2C38.053184~56.180786%2C37.335742~55.755800%2C37.617300&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в картах</a>
+          <button class="btn ghost small" type="button" id="shareBtn">Поделиться</button>
+          <button class="btn ghost small" type="button" id="printBtn">PDF / печать</button>
+        </div>
+      </div>
+
+      <div class="tl">
+        <div class="tl-row move">
+          <div class="tl-time">08:30</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Выезд из Москвы</h4><p>Завтрак берём с собой: первая остановка — через 40 минут.</p></div>
+        </div>
+        <div class="tl-row stop">
+          <div class="tl-time">09:10</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Архангельское · 2 часа</h4><p>Парк над Москвой-рекой, дворец, выставки. Ровные аллеи, удобно с ребёнком и коляской. Билеты — 1 500 ₽ на семью за все три точки.</p></div>
+        </div>
+        <div class="tl-row move">
+          <div class="tl-time">11:10</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Переезд 75 км · 1 ч 20 мин</h4><p>Самая длинная дорога дня. В машине — перекус и вода, чтобы не ломать обеденный ритм.</p></div>
+        </div>
+        <div class="tl-row stop">
+          <div class="tl-time">12:30</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Обед · 45 минут</h4><p>Кафе на территории этнопарка: суп, второе, компот. Около 1 200 ₽ на троих.</p></div>
+        </div>
+        <div class="tl-row stop">
+          <div class="tl-time">13:15</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Этнопарк «Кочевник» · 2 ч 30 мин</h4><p>Юрты, верблюды и олени, мастер-классы по расписанию. Дети 5–10 лет обычно не хотят уезжать именно отсюда.</p></div>
+        </div>
+        <div class="tl-row move">
+          <div class="tl-time">15:45</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Переезд 50 км · 1 час</h4><p>Дорога в сторону Дмитровского шоссе. Хороший момент, чтобы ребёнок поспал.</p></div>
+        </div>
+        <div class="tl-row stop">
+          <div class="tl-time">16:45</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Ферма «Российские альпаки» · 1 ч 30 мин</h4><p>Кормление с рук, фото, небольшое кафе. 200 ₽ на корм — и ребёнок занят до самого выезда.</p></div>
+        </div>
+        <div class="tl-row move">
+          <div class="tl-time">18:15</div><div class="tl-mark"><i></i></div>
+          <div class="tl-body"><h4>Домой · 55 км · около часа</h4><p>В Москве примерно в 19:20 — остаётся вечер на спокойный ужин.</p></div>
+        </div>
+      </div>
+
+      <div class="route-total">
+        <span><b>≈200 км</b> за день</span>
+        <span><b>3 ч 55 мин</b> в дороге</span>
+        <span><b>6 ч 45 мин</b> на месте и за обедом</span>
+        <span><b>10 ч 50 мин</b> от выезда до возвращения</span>
+        <span><b>4 000 ₽</b> на семью 2 + 1</span>
+      </div>
+
+      <p class="note">Если ребёнку тяжело в дороге — уберите третью точку: Архангельское и «Кочевник» дают полный день, но минус два часа за рулём и около 900 ₽ расходов.</p>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map">
+    <div class="wrap">
+      <div class="map-head">
+        <div>
+          <h2>Карта: 12 точек в радиусе 60 км</h2>
+          <p class="lede" style="margin-top:.6rem">Нажмите на точку — покажем, сколько ехать, сколько времени там провести и сколько стоит вход.</p>
+        </div>
+        <button class="toggle" id="routeToggle" type="button" aria-pressed="false">
+          <span class="dotline" aria-hidden="true"></span> Маршрут на карте
+        </button>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-shell" id="mapShell">
+          <div class="map-canvas">
+            <svg viewBox="0 0 1000 720" role="img" aria-label="Схематичная карта: Москва в центре, 12 локаций в радиусе 60 километров, маршрут из трёх точек">
+              <circle cx="470" cy="380" r="100" fill="none" stroke="#DDE3DA" stroke-width="1" stroke-dasharray="3 7"/>
+              <circle cx="470" cy="380" r="200" fill="none" stroke="#DDE3DA" stroke-width="1" stroke-dasharray="3 7"/>
+              <circle cx="470" cy="380" r="300" fill="none" stroke="#C8D2C6" stroke-width="1.2" stroke-dasharray="3 7"/>
+              <text x="400" y="455" font-size="13" fill="#7E8A80" text-anchor="middle">20 км</text>
+              <text x="330" y="524" font-size="13" fill="#7E8A80" text-anchor="middle">40 км</text>
+              <text x="258" y="594" font-size="13" fill="#7E8A80" text-anchor="middle">60 км</text>
+
+              <path class="route-back" d="M512 122 L470 380" pathLength="1000"/>
+              <path class="route-line" d="M470 380 L378 358 L600 150 L512 122" pathLength="1000"/>
+
+              <circle cx="470" cy="380" r="5" fill="#16201A"/>
+              <text x="484" y="385" font-size="15" font-weight="600" fill="#16201A">Москва</text>
+
+              <g>
+                <path d="M948 30 l7 16 h-14 z" fill="#C8D2C6"/>
+                <path d="M948 46 v10" stroke="#C8D2C6" stroke-width="1.4"/>
+              </g>
+              <text x="948" y="74" font-size="13" fill="#7E8A80" text-anchor="middle">С</text>
+            </svg>
+
+            <button class="pin" type="button" data-route="1" style="left:37.8%;top:49.7%"
+              data-name="Архангельское" data-type="Усадьба" data-km="20 км" data-drive="35 минут"
+              data-stay="2 часа" data-ticket="400 ₽ на семью (2 взр. + реб.)"
+              data-why="Парк над Москвой-рекой и дворец. Ближе всего к городу — удобно начинать день здесь."
+              data-slot="В маршруте · 09:10–11:10" aria-label="Архангельское, усадьба, 20 километров от Москвы" aria-pressed="false">1</button>
+
+            <button class="pin" type="button" data-route="0" style="left:47.4%;top:73.3%"
+              data-name="Горки Ленинские" data-type="Музей-заповедник" data-km="25 км" data-drive="40 минут"
+              data-stay="3 часа" data-ticket="800 ₽ на семью"
+              data-why="Большой парк с аллеями и музей в старой усадьбе. Летом много тени и есть где сесть."
+              data-slot="" aria-label="Горки Ленинские, музей-заповедник, 25 километров от Москвы" aria-pressed="false">2</button>
+
+            <button class="pin" type="button" data-route="0" style="left:42.4%;top:78.6%"
+              data-name="Остафьево" data-type="Усадьба" data-km="30 км" data-drive="45 минут"
+              data-stay="2 часа" data-ticket="300 ₽ на семью"
+              data-why="Тихий усадебный парк с прудом. Хороший вариант, если хочется без толпы и без программы."
+              data-slot="" aria-label="Остафьево, усадьба, 30 километров от Москвы" aria-pressed="false">3</button>
+
+            <button class="pin" type="button" data-route="0" style="left:53.2%;top:64.7%"
+              data-name="Суханово" data-type="Парк" data-km="27 км" data-drive="40 минут"
+              data-stay="1,5 часа" data-ticket="Вход свободный"
+              data-why="Старая усадьба в запущенном парке: пруд, вековые липы, развалины. Смотреть — бесплатно."
+              data-slot="" aria-label="Суханово, парк, 27 километров от Москвы" aria-pressed="false">4</button>
+
+            <button class="pin" type="button" data-route="0" style="left:27.5%;top:47.9%"
+              data-name="Большие Вязёмы" data-type="Усадьба" data-km="40 км" data-drive="50 минут"
+              data-stay="2 часа" data-ticket="600 ₽ на семью"
+              data-why="Пушкинские места: усадьба и парк, где бывал поэт. Спокойный вариант на полдня."
+              data-slot="" aria-label="Большие Вязёмы, усадьба, 40 километров от Москвы" aria-pressed="false">5</button>
+
+            <button class="pin" type="button" data-route="0" style="left:32.5%;top:37.2%"
+              data-name="Середниково" data-type="Усадьба" data-km="35 км" data-drive="45 минут"
+              data-stay="2 часа" data-ticket="1 000 ₽ на семью"
+              data-why="Усадьба Лермонтова на холме, виды на долину. Экскурсии — по записи, лучше звонить заранее."
+              data-slot="" aria-label="Середниково, усадьба, 35 километров от Москвы" aria-pressed="false">6</button>
+
+            <button class="pin" type="button" data-route="0" style="left:52.5%;top:32.6%"
+              data-name="Марфино" data-type="Усадьба" data-km="35 км" data-drive="50 минут"
+              data-stay="1,5 часа" data-ticket="Вход свободный"
+              data-why="Усадьба с прудом и мостом, территория открыта. Гуляют без билета — удобно для короткой остановки."
+              data-slot="" aria-label="Марфино, усадьба, 35 километров от Москвы" aria-pressed="false">7</button>
+
+            <button class="pin" type="button" data-route="0" style="left:33.4%;top:56.1%"
+              data-name="Музей техники Задорожного" data-type="Музей" data-km="25 км" data-drive="35 минут"
+              data-stay="2,5 часа" data-ticket="1 750 ₽ на семью"
+              data-why="Танки, самолёты и ретро-автомобили под открытым небом. Главный хит для детей 7–10 лет."
+              data-slot="" aria-label="Музей техники Вадима Задорожного, 25 километров от Москвы" aria-pressed="false">8</button>
+
+            <button class="pin" type="button" data-route="0" style="left:51.6%;top:82.2%"
+              data-name="Дубровицы" data-type="Парк" data-km="40 км" data-drive="55 минут"
+              data-stay="1,5 часа" data-ticket="Вход свободный"
+              data-why="Знаменская церковь над слиянием рек и вид на долину. Короткая остановка по пути на юг."
+              data-slot="" aria-label="Дубровицы, парк, 40 километров от Москвы" aria-pressed="false">9</button>
+
+            <button class="pin" type="button" data-route="1" style="left:60%;top:20.8%"
+              data-name="Этнопарк «Кочевник»" data-type="Парк" data-km="60 км" data-drive="1 ч 15 мин"
+              data-stay="2,5 часа" data-ticket="600 ₽ на семью"
+              data-why="Юрты, верблюды, олени и мастер-классы по расписанию. Самая насыщенная точка маршрута."
+              data-slot="В маршруте · 13:15–15:45" aria-label="Этнопарк Кочевник, 60 километров от Москвы" aria-pressed="false">10</button>
+
+            <button class="pin" type="button" data-route="1" style="left:51.2%;top:16.9%"
+              data-name="Ферма «Российские альпаки»" data-type="Ферма" data-km="55 км" data-drive="1 ч 10 мин"
+              data-stay="1,5 часа" data-ticket="500 ₽ на семью + 200 ₽ корм"
+              data-why="Альпаки, кормление с рук, фото и небольшое кафе. Билеты лучше брать заранее — по выходным аншлаг."
+              data-slot="В маршруте · 16:45–18:15" aria-label="Ферма Российские альпаки, 55 километров от Москвы" aria-pressed="false">11</button>
+
+            <button class="pin" type="button" data-route="0" style="left:56.6%;top:74.2%"
+              data-name="Страусиная ферма «Русский страус»" data-type="Ферма" data-km="40 км" data-drive="55 минут"
+              data-stay="1,5 часа" data-ticket="1 300 ₽ на семью"
+              data-why="Экскурсия и кормление страусов, есть где перекусить. Ближе всех ферм к Москве."
+              data-slot="" aria-label="Страусиная ферма Русский страус, 40 километров от Москвы" aria-pressed="false">12</button>
+          </div>
+          <div class="map-foot">
+            <span>Схема, масштаб условный · кольца — 20, 40 и 60 км от Москвы</span>
+            <span>12 точек</span>
+          </div>
+        </div>
+
+        <aside class="panel" id="pointPanel" aria-live="polite">
+          <noscript><p class="sub">Выберите точку на карте — здесь появятся время, цена и что там делать.</p></noscript>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget">
+    <div class="wrap">
+      <h2>Сколько стоит день: от выезда до возвращения</h2>
+      <p class="lede" style="margin-top:.7rem">Выехали в 08:30, вернулись в 19:20. Ниже весь день по часам: где сколько потратили и сколько уже ушло к этому моменту. Поменяйте состав семьи — пересчитается и день, и чек.</p>
+
+      <div class="day-head">
+        <div class="calc" role="group" aria-label="Состав семьи">
+          <div class="calc-row">
+            <span>Взрослые</span>
+            <div class="stepper">
+              <button type="button" data-step="adults" data-dir="-1" aria-label="Меньше взрослых">−</button>
+              <output id="adultsOut" aria-live="polite">2</output>
+              <button type="button" data-step="adults" data-dir="1" aria-label="Больше взрослых">+</button>
+            </div>
+          </div>
+          <div class="calc-row">
+            <span>Дети 5–10 лет</span>
+            <div class="stepper">
+              <button type="button" data-step="children" data-dir="-1" aria-label="Меньше детей">−</button>
+              <output id="childrenOut" aria-live="polite">1</output>
+              <button type="button" data-step="children" data-dir="1" aria-label="Больше детей">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-kpis">
+          <div><b id="dayTotal">4 000 ₽</b><small>за день на семью</small></div>
+          <div><b>10 ч 50 мин</b><small>вне дома: 08:30 → 19:20</small></div>
+          <div><b>200 км</b><small>пробег за день</small></div>
+          <div><b id="dayHour">≈369 ₽</b><small>в час на семью</small></div>
+        </div>
+      </div>
+
+      <div class="budget-layout">
+        <div class="ledger">
+          <div class="ledger-head"><span>День по часам</span><span>Потрачено</span></div>
+          <ol class="ledger-list" id="dayLog">
+            <li class="led-item"><span class="led-time">08:30</span><div class="led-body"><b>Вышел из дома</b><small>заправка и выезд из Москвы</small></div><span class="led-sum" data-cost="fuel">800 ₽<small>накоплено 800 ₽</small></span></li>
+            <li class="led-item"><span class="led-time">09:10</span><div class="led-body"><b>Архангельское</b><small>парковка у входа</small></div><span class="led-sum" data-cost="parking">300 ₽<small>накоплено 1 100 ₽</small></span></li>
+            <li class="led-item"><span class="led-time">09:15</span><div class="led-body"><b>Вход в усадьбу</b><small>билеты на семью</small></div><span class="led-sum" data-cost="t1">400 ₽<small>накоплено 1 500 ₽</small></span></li>
+            <li class="led-item move"><span class="led-time">11:10</span><div class="led-body"><b>Переезд 75 км</b><small>1 ч 20 мин в дороге</small></div><span class="led-sum" data-cost="zero">0 ₽<small>накоплено 1 500 ₽</small></span></li>
+            <li class="led-item"><span class="led-time">12:30</span><div class="led-body"><b>Обед в этнопарке</b><small>суп, второе, компот</small></div><span class="led-sum" data-cost="lunch">1 200 ₽<small>накоплено 2 700 ₽</small></span></li>
+            <li class="led-item"><span class="led-time">13:15</span><div class="led-body"><b>«Кочевник»</b><small>вход на территорию</small></div><span class="led-sum" data-cost="t2">600 ₽<small>накоплено 3 300 ₽</small></span></li>
+            <li class="led-item"><span class="led-time">16:45</span><div class="led-body"><b>«Российские альпаки»</b><small>вход и корм животным</small></div><span class="led-sum" data-cost="t3">700 ₽<small>накоплено 4 000 ₽</small></span></li>
+            <li class="led-item"><span class="led-time">18:15</span><div class="led-body"><b>Домой</b><small>55 км, около часа в пути</small></div><span class="led-sum" data-cost="zero">0 ₽<small>итого 4 000 ₽</small></span></li>
+          </ol>
+          <p class="verdict" id="rcVerdict">Укладывается в бюджет, который называют семьи: в среднем 3 000–3 500 ₽ на поездку.</p>
+        </div>
+
+        <div>
+          <div class="receipt" role="group" aria-label="Смета поездки">
+            <div class="rh"><span>Чек за день</span><span id="rcPeople">2 + 1</span></div>
+            <div class="line"><span>Бензин <small>≈200 км, 7 л/100 км</small></span><span class="dots"></span><span class="val" id="rcFuel">800 ₽</span></div>
+            <div class="line"><span>Билеты <small>три точки маршрута</small></span><span class="dots"></span><span class="val" id="rcTickets">1 500 ₽</span></div>
+            <div class="line"><span>Обед <small>кафе в этнопарке</small></span><span class="dots"></span><span class="val" id="rcLunch">1 200 ₽</span></div>
+            <div class="line"><span>Парковка <small>на всех точках</small></span><span class="dots"></span><span class="val" id="rcParking">300 ₽</span></div>
+            <div class="line"><span>Корм животным <small>на ферме</small></span><span class="dots"></span><span class="val" id="rcFeed">200 ₽</span></div>
+            <div class="total"><span>Итого</span><b id="rcTotal">4 000 ₽</b></div>
+          </div>
+          <p class="hintline" style="margin-top:.8rem">Ребёнок до 7 лет на части площадок проходит бесплатно. Если на всех точках нужен платный детский билет, добавьте 600–900 ₽.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist">
+    <div class="wrap">
+      <div class="todo-card">
+        <div class="todo-head">
+          <div>
+            <h2>Сборы на субботу</h2>
+            <p class="lede" style="margin-top:.6rem">Список уже собран под маршрут на <span data-sat>ближайшую субботу</span>. Отмечайте готовое и добавляйте свои пункты — отметки сохранятся в этом браузере.</p>
+          </div>
+          <div class="todo-progress"><b id="todoDone">0</b> / <span id="todoTotal">8</span></div>
+        </div>
+        <div class="todo-track" id="todoTrack" role="progressbar" aria-label="Готовность к выезду" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="todoBar"></i></div>
+        <ul class="todo-list" id="todoList"></ul>
+        <form class="todo-add" id="todoForm">
+          <label class="sr-only" for="todoInput">Новый пункт сборов</label>
+          <input id="todoInput" type="text" maxlength="80" placeholder="Свой пункт" autocomplete="off">
+          <button class="btn" type="submit">Добавить</button>
+        </form>
+        <div class="todo-foot">
+          <span id="todoHint">Отметьте пункты, которые уже сделаны.</span>
+          <div class="todo-actions">
+            <button type="button" class="linkbtn" id="todoDownload">Скачать .txt</button>
+            <button type="button" class="linkbtn" id="todoReset">Сбросить отметки</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section id="locations">
+    <div class="wrap">
+      <h2>12 локаций в радиусе 60 км</h2>
+      <p class="lede" style="margin-top:.7rem">Усадьбы, фермы, парки и музеи, до которых можно доехать за час. Вход указан на семью из трёх человек по ориентировочным ценам — проверьте их на сайте локации перед выездом.</p>
+
+      <div class="filters" role="group" aria-label="Фильтр локаций">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-filter="усадьба" aria-pressed="false">Усадьбы</button>
+        <button class="chip" type="button" data-filter="ферма" aria-pressed="false">Фермы</button>
+        <button class="chip" type="button" data-filter="парк" aria-pressed="false">Парки</button>
+        <button class="chip" type="button" data-filter="музей" aria-pressed="false">Музеи</button>
+        <span class="count" id="locCount">12 из 12</span>
+      </div>
+
+      <div class="grid" id="locGrid">
+        <article class="loc" data-type="усадьба">
+          <div class="loc-top"><span class="num">01</span>усадьба<span class="badge">в маршруте</span></div>
+          <h3>Архангельское</h3>
+          <p class="meta">20 км · 35 мин в пути</p>
+          <p class="txt">Парк над Москвой-рекой и дворец. Ближе всего к городу — удобно начинать день здесь.</p>
+          <dl><div><dt>На месте</dt><dd>2 часа</dd></div><div><dt>Вход 2+1</dt><dd>400 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="музей">
+          <div class="loc-top"><span class="num">02</span>музей-заповедник</div>
+          <h3>Горки Ленинские</h3>
+          <p class="meta">25 км · 40 мин в пути</p>
+          <p class="txt">Большой парк с аллеями и музей в старой усадьбе. Летом много тени и есть где сесть.</p>
+          <dl><div><dt>На месте</dt><dd>3 часа</dd></div><div><dt>Вход 2+1</dt><dd>800 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="усадьба">
+          <div class="loc-top"><span class="num">03</span>усадьба</div>
+          <h3>Остафьево</h3>
+          <p class="meta">30 км · 45 мин в пути</p>
+          <p class="txt">Тихий усадебный парк с прудом. Хороший вариант, если хочется без толпы и без программы.</p>
+          <dl><div><dt>На месте</dt><dd>2 часа</dd></div><div><dt>Вход 2+1</dt><dd>300 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="парк">
+          <div class="loc-top"><span class="num">04</span>парк</div>
+          <h3>Суханово</h3>
+          <p class="meta">27 км · 40 мин в пути</p>
+          <p class="txt">Старая усадьба в запущенном парке: пруд, вековые липы, развалины. Смотреть — бесплатно.</p>
+          <dl><div><dt>На месте</dt><dd>1,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>бесплатно</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="усадьба">
+          <div class="loc-top"><span class="num">05</span>усадьба</div>
+          <h3>Большие Вязёмы</h3>
+          <p class="meta">40 км · 50 мин в пути</p>
+          <p class="txt">Пушкинские места: усадьба и парк, где бывал поэт. Спокойный вариант на полдня.</p>
+          <dl><div><dt>На месте</dt><dd>2 часа</dd></div><div><dt>Вход 2+1</dt><dd>600 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="усадьба">
+          <div class="loc-top"><span class="num">06</span>усадьба</div>
+          <h3>Середниково</h3>
+          <p class="meta">35 км · 45 мин в пути</p>
+          <p class="txt">Усадьба Лермонтова на холме, виды на долину. Экскурсии — по записи, лучше звонить заранее.</p>
+          <dl><div><dt>На месте</dt><dd>2 часа</dd></div><div><dt>Вход 2+1</dt><dd>1 000 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="усадьба">
+          <div class="loc-top"><span class="num">07</span>усадьба</div>
+          <h3>Марфино</h3>
+          <p class="meta">35 км · 50 мин в пути</p>
+          <p class="txt">Усадьба с прудом и мостом, территория открыта. Гуляют без билета — удобно для короткой остановки.</p>
+          <dl><div><dt>На месте</dt><dd>1,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>бесплатно</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="музей">
+          <div class="loc-top"><span class="num">08</span>музей</div>
+          <h3>Музей техники Задорожного</h3>
+          <p class="meta">25 км · 35 мин в пути</p>
+          <p class="txt">Танки, самолёты и ретро-автомобили под открытым небом. Главный хит для детей 7–10 лет.</p>
+          <dl><div><dt>На месте</dt><dd>2,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>1 750 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="парк">
+          <div class="loc-top"><span class="num">09</span>парк</div>
+          <h3>Дубровицы</h3>
+          <p class="meta">40 км · 55 мин в пути</p>
+          <p class="txt">Знаменская церковь над слиянием рек и вид на долину. Короткая остановка по пути на юг.</p>
+          <dl><div><dt>На месте</dt><dd>1,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>бесплатно</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="парк">
+          <div class="loc-top"><span class="num">10</span>этнопарк<span class="badge">в маршруте</span></div>
+          <h3>«Кочевник»</h3>
+          <p class="meta">60 км · 1 ч 15 мин в пути</p>
+          <p class="txt">Юрты, верблюды, олени и мастер-классы по расписанию. Самая насыщенная точка маршрута.</p>
+          <dl><div><dt>На месте</dt><dd>2,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>600 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="ферма">
+          <div class="loc-top"><span class="num">11</span>ферма<span class="badge">в маршруте</span></div>
+          <h3>«Российские альпаки»</h3>
+          <p class="meta">55 км · 1 ч 10 мин в пути</p>
+          <p class="txt">Альпаки, кормление с рук, фото и небольшое кафе. Билеты лучше брать заранее — по выходным аншлаг.</p>
+          <dl><div><dt>На месте</dt><dd>1,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>500 ₽</dd></div></dl>
+        </article>
+
+        <article class="loc" data-type="ферма">
+          <div class="loc-top"><span class="num">12</span>ферма</div>
+          <h3>«Русский страус»</h3>
+          <p class="meta">40 км · 55 мин в пути</p>
+          <p class="txt">Экскурсия и кормление страусов, есть где перекусить. Ближе всех ферм к Москве.</p>
+          <dl><div><dt>На месте</dt><dd>1,5 часа</dd></div><div><dt>Вход 2+1</dt><dd>1 300 ₽</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURVEY -->
+  <section id="survey">
+    <div class="wrap">
+      <h2>Что показала анкета</h2>
+      <p class="lede" style="margin-top:.7rem">Восемь вопросов в родительских чатах. Ответили 23 человека, из них 17 — родители с детьми 5–10 лет. Ответы обезличены, таблица ниже — 30 заполненных анкет: первые 23 — тот самый срез.</p>
+
+      <div class="survey-top">
+        <div class="kpi">
+          <b>74%</b>
+          <small>не знают заранее, сколько будет стоить поездка — 17 человек из 23</small>
+          <div class="bar"><i style="width:74%"></i></div>
+        </div>
+        <div class="kpi">
+          <b>65%</b>
+          <small>поехали бы, если бы увидели готовую смету — 15 из 23</small>
+          <div class="bar"><i style="width:65%"></i></div>
+        </div>
+        <div class="kpi">
+          <b>3 000–3 500 ₽</b>
+          <small>готовы потратить на поездку семьёй из трёх человек</small>
+        </div>
+      </div>
+
+      <div class="table-tools">
+        <h3>Анкеты: 30 семей</h3>
+        <button class="chip" type="button" id="knowsFilter" aria-pressed="false">Только те, кто не знает стоимость</button>
+        <span class="count" id="rowCount" aria-live="polite">30 из 30</span>
+      </div>
+
+      <p class="table-cap">Анкета из 8 вопросов · ответы обезличены · бюджет указан на всю поездку</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Анкеты 30 семей: состав, возраст детей, знание стоимости поездки, готовность ехать по смете, бюджет и что мешает</caption>
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col">Семья</th>
+              <th scope="col">Дети</th>
+              <th scope="col">Знает стоимость</th>
+              <th scope="col">Поехала бы по смете</th>
+              <th scope="col">Бюджет</th>
+              <th scope="col">Что мешает</th>
+            </tr>
+          </thead>
+          <tbody id="surveyBody">
+            <tr data-knows="нет"><td class="num">1</td><td>2 взр. + 1 реб.</td><td>6 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 200 ₽</td><td>Непонятен итог поездки</td></tr>
+            <tr data-knows="нет"><td class="num">2</td><td>2 взр. + 2 реб.</td><td>5 и 8 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">4 500 ₽</td><td>Нет готового маршрута</td></tr>
+            <tr data-knows="да"><td class="num">3</td><td>2 взр. + 1 реб.</td><td>9 лет</td><td class="yes">Да</td><td class="no">Нет</td><td class="money">2 500 ₽</td><td>Долго добираться</td></tr>
+            <tr data-knows="нет"><td class="num">4</td><td>2 взр. + 1 реб.</td><td>7 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 000 ₽</td><td>Не знаю, где поесть</td></tr>
+            <tr data-knows="нет"><td class="num">5</td><td>1 взр. + 1 реб.</td><td>6 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">2 200 ₽</td><td>Едем без машины</td></tr>
+            <tr data-knows="нет"><td class="num">6</td><td>2 взр. + 1 реб.</td><td>5 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">3 500 ₽</td><td>Ребёнок плохо переносит дорогу</td></tr>
+            <tr data-knows="да"><td class="num">7</td><td>2 взр. + 2 реб.</td><td>6 и 10 лет</td><td class="yes">Да</td><td class="yes">Да</td><td class="money">5 200 ₽</td><td>Нет времени искать</td></tr>
+            <tr data-knows="нет"><td class="num">8</td><td>2 взр. + 1 реб.</td><td>8 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 400 ₽</td><td>Непонятен итог поездки</td></tr>
+            <tr data-knows="нет"><td class="num">9</td><td>2 взр. + 1 реб.</td><td>7 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">3 000 ₽</td><td>Едем в привычное место</td></tr>
+            <tr data-knows="нет"><td class="num">10</td><td>2 взр. + 1 реб.</td><td>5 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">2 900 ₽</td><td>Нет готового маршрута</td></tr>
+            <tr data-knows="нет"><td class="num">11</td><td>2 взр. + 2 реб.</td><td>5 и 7 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">4 000 ₽</td><td>Непонятен итог поездки</td></tr>
+            <tr data-knows="да"><td class="num">12</td><td>2 взр. + 1 реб.</td><td>10 лет</td><td class="yes">Да</td><td class="no">Нет</td><td class="money">2 800 ₽</td><td>Долго добираться</td></tr>
+            <tr data-knows="нет"><td class="num">13</td><td>2 взр. + 1 реб.</td><td>6 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 300 ₽</td><td>Не знаю, что там с ребёнком</td></tr>
+            <tr data-knows="нет"><td class="num">14</td><td>1 взр. + 1 реб.</td><td>8 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">2 500 ₽</td><td>Нет готового маршрута</td></tr>
+            <tr data-knows="нет"><td class="num">15</td><td>2 взр. + 1 реб.</td><td>9 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">3 500 ₽</td><td>Не знаю, где поесть</td></tr>
+            <tr data-knows="да"><td class="num">16</td><td>2 взр. + 1 реб.</td><td>7 лет</td><td class="yes">Да</td><td class="yes">Да</td><td class="money">3 200 ₽</td><td>Нет времени искать</td></tr>
+            <tr data-knows="нет"><td class="num">17</td><td>2 взр. + 2 реб.</td><td>6 и 9 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">4 800 ₽</td><td>Непонятен итог поездки</td></tr>
+            <tr data-knows="нет"><td class="num">18</td><td>2 взр. + 1 реб.</td><td>5 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">2 700 ₽</td><td>Едем в привычное место</td></tr>
+            <tr data-knows="да"><td class="num">19</td><td>2 взр. + 1 реб.</td><td>8 лет</td><td class="yes">Да</td><td class="yes">Да</td><td class="money">3 000 ₽</td><td>Нет времени искать</td></tr>
+            <tr data-knows="нет"><td class="num">20</td><td>2 взр. + 1 реб.</td><td>10 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 400 ₽</td><td>Не знаю, что там с ребёнком</td></tr>
+            <tr data-knows="нет"><td class="num">21</td><td>2 взр. + 1 реб.</td><td>6 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">3 100 ₽</td><td>Ребёнок плохо переносит дорогу</td></tr>
+            <tr data-knows="да"><td class="num">22</td><td>2 взр. + 2 реб.</td><td>7 и 10 лет</td><td class="yes">Да</td><td class="yes">Да</td><td class="money">5 500 ₽</td><td>Нет времени искать</td></tr>
+            <tr data-knows="нет"><td class="num">23</td><td>2 взр. + 1 реб.</td><td>5 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">2 800 ₽</td><td>Едем в привычное место</td></tr>
+            <tr data-knows="да"><td class="num">24</td><td>2 взр. + 1 реб.</td><td>9 лет</td><td class="yes">Да</td><td class="yes">Да</td><td class="money">3 300 ₽</td><td>Нет времени искать</td></tr>
+            <tr data-knows="нет"><td class="num">25</td><td>2 взр. + 1 реб.</td><td>6 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 000 ₽</td><td>Непонятен итог поездки</td></tr>
+            <tr data-knows="нет"><td class="num">26</td><td>2 взр. + 1 реб.</td><td>8 лет</td><td class="no">Нет</td><td class="no">Нет</td><td class="money">3 600 ₽</td><td>Долго добираться</td></tr>
+            <tr data-knows="да"><td class="num">27</td><td>2 взр. + 2 реб.</td><td>5 и 9 лет</td><td class="yes">Да</td><td class="yes">Да</td><td class="money">4 600 ₽</td><td>Нет времени искать</td></tr>
+            <tr data-knows="нет"><td class="num">28</td><td>2 взр. + 1 реб.</td><td>7 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">3 200 ₽</td><td>Не знаю, где поесть</td></tr>
+            <tr data-knows="нет"><td class="num">29</td><td>1 взр. + 1 реб.</td><td>10 лет</td><td class="no">Нет</td><td class="yes">Да</td><td class="money">2 400 ₽</td><td>Нет готового маршрута</td></tr>
+            <tr data-knows="да"><td class="num">30</td><td>2 взр. + 1 реб.</td><td>6 лет</td><td class="yes">Да</td><td class="no">Нет</td><td class="money">2 900 ₽</td><td>Едем в привычное место</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Первые 23 строки — срез, по которому посчитаны проценты выше: 17 человек не знают стоимость, 15 готовы ехать по смете. Средний названный бюджет — около 3 300 ₽ на семью из трёх человек. На телефоне таблицу можно прокрутить вбок.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>О проекте</h4>
+        <p>Сайт-маршрут выходного дня в радиусе 60 км от Москвы. Сделан для семей с детьми 5–10 лет, которые хотят поехать в субботу и заранее понимать бюджет.</p>
+      </div>
+      <div>
+        <h4>Как считали</h4>
+        <ul>
+          <li>Анкета из 8 вопросов, 30 семей</li>
+          <li>4 локации объеханы лично</li>
+          <li>Смета: 2 взрослых + 1 ребёнок</li>
+          <li>Бензин — по ценам АЗС на дату расчёта</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Что уточнить перед выездом</h4>
+        <ul>
+          <li>Часы работы и санитарные дни</li>
+          <li>Цены на билеты и запись на экскурсии</li>
+          <li>Парковку в выходные</li>
+          <li>Кафе рядом с точками</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sig">
+      <span>Цены и время в пути — ориентировочные, проверяйте на сайтах локаций.</span>
+      <span>Маршрут выходного дня · 2026 · <a href="https://github.com/Arseniy-TechL/holiday" target="_blank" rel="noopener">исходники на GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var pins = Array.prototype.slice.call(document.querySelectorAll(".pin"));
+  var panel = document.getElementById("pointPanel");
+  var shell = document.getElementById("mapShell");
+  var toggle = document.getElementById("routeToggle");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Ближайшая суббота: дата сама подставляется в текст и в календарь. */
+  var tripDate = (function () {
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = (6 - d.getDay() + 7) % 7;
+    if (diff === 0 && now.getHours() >= 20) { diff = 7; }
+    d.setDate(d.getDate() + diff);
+    return d;
+  })();
+  var satLabel = tripDate.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+  Array.prototype.slice.call(document.querySelectorAll("[data-sat]")).forEach(function (el) {
+    el.textContent = satLabel;
+  });
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = 0;
+  function toast(message) {
+    if (!toastEl) { return; }
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  function downloadFile(name, content, type) {
+    var blob = new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  /* Мобильное меню */
+  var siteHeader = document.getElementById("siteHeader");
+  var navToggle = document.getElementById("navToggle");
+  var siteNav = document.getElementById("siteNav");
+
+  function setMenu(open) {
+    if (!siteHeader || !navToggle) { return; }
+    siteHeader.classList.toggle("nav-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+  }
+
+  if (navToggle) {
+    navToggle.addEventListener("click", function () {
+      setMenu(!siteHeader.classList.contains("nav-open"));
+    });
+    siteHeader.addEventListener("click", function (event) {
+      if (event.target.closest("a")) { setMenu(false); }
+    });
+    document.addEventListener("click", function (event) {
+      if (siteHeader.classList.contains("nav-open") && !siteHeader.contains(event.target)) {
+        setMenu(false);
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && siteHeader.classList.contains("nav-open")) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+    var desktop = window.matchMedia("(min-width:821px)");
+    var onDesktop = function (event) { if (event.matches) { setMenu(false); } };
+    if (desktop.addEventListener) { desktop.addEventListener("change", onDesktop); }
+    else if (desktop.addListener) { desktop.addListener(onDesktop); }
+  }
+
+  /* Подсветка текущего раздела в меню */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.top a[href^="#"]'));
+  var spySections = navLinks.map(function (link) {
+    return document.querySelector(link.getAttribute("href"));
+  }).filter(Boolean);
+  if ("IntersectionObserver" in window && spySections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("href") === "#" + entry.target.id) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    spySections.forEach(function (section) { spy.observe(section); });
+  }
+
+  /* Календарь на ближайшую субботу */
+  var icsBtn = document.getElementById("icsBtn");
+  if (icsBtn) {
+    icsBtn.textContent = "В календарь · " + tripDate.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }).replace(/\.$/, "");
+    icsBtn.addEventListener("click", function () {
+      function stamp(h, m) {
+        return "" + tripDate.getFullYear() + pad2(tripDate.getMonth() + 1) + pad2(tripDate.getDate()) + "T" + pad2(h) + pad2(m) + "00";
+      }
+      function fold(line) {
+        if (line.length <= 72) { return line; }
+        var parts = [line.slice(0, 72)];
+        for (var i = 72; i < line.length; i += 71) {
+          parts.push(" " + line.slice(i, i + 71));
+        }
+        return parts.join("\r\n");
+      }
+      var page = location.href.split("#")[0];
+      var description = "Маршрут: Архангельское → этнопарк «Кочевник» → ферма «Российские альпаки». Выезд в 08:30, возвращение около 19:20. Смета на семью 2+1 — около 4 000 ₽. Подробности: " + page;
+      var ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Vyhodnye 60 km//RU",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:vyhodnye60-" + stamp(8, 30) + "@local",
+        "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
+        "DTSTART:" + stamp(8, 30),
+        "DTEND:" + stamp(19, 20),
+        "SUMMARY:Выходные в 60 км: Архангельское — Кочевник — альпаки",
+        "LOCATION:Москва — Московская область",
+        "DESCRIPTION:" + description.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;"),
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].map(fold).join("\r\n");
+      downloadFile("vyhodnye-60km-" + stamp(8, 30).slice(0, 8) + ".ics", ics, "text/calendar;charset=utf-8");
+      toast("Событие на " + satLabel + " готово");
+    });
+  }
+
+  var shareBtn = document.getElementById("shareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      var url = location.href.split("#")[0];
+      var data = { title: document.title, text: "Маршрут выходного дня в радиусе 60 км от Москвы", url: url };
+      if (navigator.share) {
+        navigator.share(data).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          toast("Ссылка скопирована");
+        }, function () {
+          toast("Скопируйте адрес из строки браузера");
+        });
+      } else {
+        toast("Скопируйте адрес из строки браузера");
+      }
+    });
+  }
+
+  var printBtn = document.getElementById("printBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
+  function esc(value) {
+    return String(value).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+
+  function render(pin) {
+    var d = pin.dataset;
+    panel.innerHTML =
+      '<span class="tag' + (d.route === "1" ? " route" : "") + '">' + esc(d.slot || d.type) + "</span>" +
+      "<h3>" + esc(d.name) + "</h3>" +
+      '<p class="sub">' + esc(d.type) + " · " + esc(d.km) + " от Москвы</p>" +
+      "<dl>" +
+        "<div><dt>В пути</dt><dd>" + esc(d.drive) + "</dd></div>" +
+        "<div><dt>На месте</dt><dd>" + esc(d.stay) + "</dd></div>" +
+        "<div style='grid-column:1/-1'><dt>Вход</dt><dd>" + esc(d.ticket) + "</dd></div>" +
+      "</dl>" +
+      '<p class="why">' + esc(d.why) + "</p>";
+  }
+
+  function select(pin, fromUser) {
+    pins.forEach(function (p) {
+      p.setAttribute("aria-pressed", p === pin ? "true" : "false");
+    });
+    render(pin);
+    if (fromUser && window.matchMedia("(max-width:900px)").matches) {
+      var top = panel.getBoundingClientRect().top;
+      if (top > window.innerHeight - 160) {
+        panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }
+    }
+  }
+
+  pins.forEach(function (pin) {
+    pin.addEventListener("click", function () { select(pin, true); });
+  });
+
+  if (shell) {
+    shell.addEventListener("keydown", function (event) {
+      var keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+      if (keys.indexOf(event.key) === -1) { return; }
+      var index = pins.indexOf(document.activeElement);
+      if (index === -1) { return; }
+      event.preventDefault();
+      var next;
+      if (event.key === "Home") { next = 0; }
+      else if (event.key === "End") { next = pins.length - 1; }
+      else if (event.key === "ArrowRight" || event.key === "ArrowDown") { next = (index + 1) % pins.length; }
+      else { next = (index - 1 + pins.length) % pins.length; }
+      pins[next].focus();
+      select(pins[next], true);
+    });
+  }
+
+  if (pins.length) { select(pins[0]); }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var on = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      shell.classList.toggle("route-on", on);
+      if (on) {
+        var first = document.querySelector('.pin[data-route="1"]');
+        if (first) { select(first); }
+      }
+    });
+  }
+
+  /* budget */
+  /* budget + day log */
+  var BUDGET_KEY = "vyhodnye60-budget-v1";
+  var state = { adults: 2, children: 1 };
+  try {
+    var savedBudget = JSON.parse(window.localStorage.getItem(BUDGET_KEY) || "null");
+    if (savedBudget) {
+      if (typeof savedBudget.adults === "number") {
+        state.adults = Math.min(4, Math.max(1, Math.round(savedBudget.adults)));
+      }
+      if (typeof savedBudget.children === "number") {
+        state.children = Math.min(3, Math.max(0, Math.round(savedBudget.children)));
+      }
+    }
+  } catch (e) { /* localStorage может быть недоступен */ }
+  var PRICES = {
+    t1: { a: 160, c: 80 },
+    t2: { a: 240, c: 120 },
+    t3: { a: 200, c: 100 }
+  };
+  var LUNCH = 400, FUEL = 800, PARKING = 300, FEED = 200;
+  var outAdults = document.getElementById("adultsOut");
+  var outChildren = document.getElementById("childrenOut");
+  var totalEl = document.getElementById("rcTotal");
+  var verdict = document.getElementById("rcVerdict");
+  var dayTotal = document.getElementById("dayTotal");
+  var dayHour = document.getElementById("dayHour");
+  var ledRows = Array.prototype.slice.call(document.querySelectorAll("#dayLog .led-item"));
+
+  function money(n) { return n.toLocaleString("ru-RU") + " \u20BD"; }
+
+  function update() {
+    var a = state.adults, c = state.children;
+    var t1 = a * PRICES.t1.a + c * PRICES.t1.c;
+    var t2 = a * PRICES.t2.a + c * PRICES.t2.c;
+    var t3 = a * PRICES.t3.a + c * PRICES.t3.c;
+    var tickets = t1 + t2 + t3;
+    var lunch = (a + c) * LUNCH;
+    var feed = c > 0 ? FEED : 0;
+    var sum = FUEL + tickets + lunch + PARKING + feed;
+    var amounts = { fuel: FUEL, parking: PARKING, t1: t1, lunch: lunch, t2: t2, t3: t3 + feed, zero: 0 };
+
+    document.getElementById("rcPeople").textContent = a + " + " + c;
+    document.getElementById("rcFuel").textContent = money(FUEL);
+    document.getElementById("rcTickets").textContent = money(tickets);
+    document.getElementById("rcLunch").textContent = money(lunch);
+    document.getElementById("rcParking").textContent = money(PARKING);
+    document.getElementById("rcFeed").textContent = money(feed);
+    totalEl.textContent = money(sum);
+    dayTotal.textContent = money(sum);
+    dayHour.textContent = "\u2248" + Math.round(sum / (650 / 60)).toLocaleString("ru-RU") + " \u20BD";
+    outAdults.textContent = a;
+    outChildren.textContent = c;
+
+    var cum = 0;
+    ledRows.forEach(function (row, i) {
+      var cell = row.querySelector("[data-cost]");
+      if (!cell) { return; }
+      var value = amounts[cell.dataset.cost] || 0;
+      cum += value;
+      var label = (i === ledRows.length - 1) ? "итого " : "накоплено ";
+      cell.innerHTML = money(value) + "<small>" + label + money(cum) + "</small>";
+    });
+
+    if (sum <= 3500) {
+      verdict.textContent = "Укладывается в бюджет, который называют семьи: в среднем 3 000\u20133 500 \u20BD на поездку.";
+    } else if (sum <= 4300) {
+      verdict.textContent = "На верхней границе привычного бюджета. Дешевле \u2014 взять обед с собой или убрать третью точку.";
+    } else {
+      verdict.textContent = "Выше бюджета из анкеты. Без третьей точки и с обедом в термосе выходит примерно на 900\u20131 200 \u20BD меньше.";
+    }
+
+    document.querySelectorAll("[data-step]").forEach(function (btn) {
+      var key = btn.dataset.step;
+      var dir = Number(btn.dataset.dir);
+      var max = key === "adults" ? 4 : 3;
+      var min = key === "adults" ? 1 : 0;
+      var next = state[key] + dir;
+      btn.disabled = next < min || next > max;
+    });
+  }
+
+  document.querySelectorAll("[data-step]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.dataset.step;
+      var dir = Number(btn.dataset.dir);
+      var max = key === "adults" ? 4 : 3;
+      var min = key === "adults" ? 1 : 0;
+      var next = state[key] + dir;
+      if (next < min || next > max) { return; }
+      state[key] = next;
+      try { window.localStorage.setItem(BUDGET_KEY, JSON.stringify(state)); } catch (e) { /* сохранение недоступно */ }
+      update();
+    });
+  });
+
+  update();
+  /* location filters */
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".loc"));
+  var locCount = document.getElementById("locCount");
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var filter = chip.dataset.filter;
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = filter === "all" || card.dataset.type === filter;
+        card.hidden = !match;
+        if (match) { shown += 1; }
+      });
+      locCount.textContent = shown + " из " + cards.length;
+    });
+  });
+
+  /* survey filter */
+  var knowsBtn = document.getElementById("knowsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#surveyBody tr"));
+  var rowCount = document.getElementById("rowCount");
+
+  if (knowsBtn) {
+    knowsBtn.addEventListener("click", function () {
+      var onlyUnknown = knowsBtn.getAttribute("aria-pressed") !== "true";
+      knowsBtn.setAttribute("aria-pressed", onlyUnknown ? "true" : "false");
+      var shown = 0;
+      rows.forEach(function (row) {
+        var match = !onlyUnknown || row.dataset.knows === "нет";
+        row.hidden = !match;
+        if (match) { shown += 1; }
+      });
+      rowCount.textContent = shown + " из " + rows.length;
+    });
+  }
+  /* checklist */
+  var todoList = document.getElementById("todoList");
+  var todoForm = document.getElementById("todoForm");
+  var todoInput = document.getElementById("todoInput");
+  var todoDone = document.getElementById("todoDone");
+  var todoTotal = document.getElementById("todoTotal");
+  var todoBar = document.getElementById("todoBar");
+  var todoHint = document.getElementById("todoHint");
+  var STORE = "vyhodnye60-checklist-v1";
+  var BASE_TASKS = [
+    { id: "book", text: "Забронировать билеты на ферму альпак", note: "пятница, до 18:00" },
+    { id: "hours", text: "Проверить часы работы Архангельского и «Кочевника»", note: "пятница вечером" },
+    { id: "fuel", text: "Заправить машину заранее", note: "чтобы не терять утро" },
+    { id: "map", text: "Скачать карту и маршрут на телефон", note: "работает без интернета" },
+    { id: "food", text: "Собрать перекус и воду в дорогу", note: "термосумка на весь день" },
+    { id: "clothes", text: "Взять сменную обувь и дождевики", note: "на ферме грязно после дождя" },
+    { id: "charge", text: "Зарядить телефон и внешний аккумулятор", note: "фото и навигация" },
+    { id: "cash", text: "Взять наличные на парковку и корм", note: "около 500 ₽" }
+  ];
+  var doneIds = {};
+  var custom = [];
+
+  function loadTodo() {
+    try {
+      var raw = window.localStorage.getItem(STORE);
+      if (!raw) { return; }
+      var data = JSON.parse(raw);
+      (data.done || []).forEach(function (id) { doneIds[id] = true; });
+      if (Object.prototype.toString.call(data.custom) === "[object Array]") {
+        custom = data.custom.filter(function (x) { return x && x.id && x.text; });
+      }
+    } catch (e) { /* приватный режим: работаем без сохранения */ }
+  }
+
+  function saveTodo() {
+    try {
+      var done = Object.keys(doneIds).filter(function (k) { return doneIds[k]; });
+      window.localStorage.setItem(STORE, JSON.stringify({ done: done, custom: custom }));
+    } catch (e) { /* сохранение недоступно */ }
+  }
+
+  function allTasks() { return BASE_TASKS.concat(custom); }
+
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) { return one; }
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) { return few; }
+    return many;
+  }
+
+  function updateTodoProgress() {
+    var all = allTasks();
+    var count = 0;
+    all.forEach(function (item) { if (doneIds[item.id]) { count += 1; } });
+    todoDone.textContent = count;
+    todoTotal.textContent = all.length;
+    todoBar.style.width = (all.length ? Math.round(count / all.length * 100) : 0) + "%";
+    var track = document.getElementById("todoTrack");
+    if (track) {
+      track.setAttribute("aria-valuemax", all.length);
+      track.setAttribute("aria-valuenow", count);
+      track.setAttribute("aria-valuetext", count + " из " + all.length);
+    }
+    if (all.length && count === all.length) {
+      todoHint.textContent = "Всё готово — можно выезжать в субботу.";
+    } else {
+      var left = all.length - count;
+      todoHint.textContent = "Осталось " + left + " " + plural(left, "пункт", "пункта", "пунктов") + ".";
+    }
+  }
+
+  function renderTodo() {
+    if (!todoList) { return; }
+    todoList.innerHTML = "";
+    allTasks().forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "todo-item" + (doneIds[item.id] ? " done" : "");
+      li.setAttribute("data-id", item.id);
+
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.id = "chk-" + item.id;
+      box.checked = !!doneIds[item.id];
+
+      var label = document.createElement("label");
+      label.className = "todo-text";
+      label.setAttribute("for", box.id);
+      label.appendChild(document.createTextNode(item.text));
+      if (item.note) {
+        var note = document.createElement("small");
+        note.textContent = item.note;
+        label.appendChild(note);
+      }
+
+      li.appendChild(box);
+      li.appendChild(label);
+
+      if (item.custom) {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "todo-del";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "Удалить пункт: " + item.text);
+        del.setAttribute("data-del", item.id);
+        li.appendChild(del);
+      }
+
+      todoList.appendChild(li);
+    });
+    updateTodoProgress();
+  }
+
+  if (todoList) {
+    loadTodo();
+    renderTodo();
+
+    todoList.addEventListener("change", function (event) {
+      var box = event.target;
+      if (!box || box.type !== "checkbox") { return; }
+      var id = box.closest(".todo-item").getAttribute("data-id");
+      if (box.checked) { doneIds[id] = true; } else { delete doneIds[id]; }
+      box.closest(".todo-item").classList.toggle("done", box.checked);
+      saveTodo();
+      updateTodoProgress();
+    });
+
+    todoList.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-del]");
+      if (!btn) { return; }
+      var id = btn.getAttribute("data-del");
+      custom = custom.filter(function (x) { return x.id !== id; });
+      delete doneIds[id];
+      saveTodo();
+      renderTodo();
+    });
+
+    todoForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var text = todoInput.value.trim();
+      if (!text) { todoInput.focus(); return; }
+      custom.push({ id: "c" + Date.now().toString(36), text: text, custom: true });
+      todoInput.value = "";
+      saveTodo();
+      renderTodo();
+      todoInput.focus();
+    });
+
+    document.getElementById("todoReset").addEventListener("click", function () {
+      doneIds = {};
+      saveTodo();
+      renderTodo();
+    });
+
+    var todoDownload = document.getElementById("todoDownload");
+    if (todoDownload) {
+      todoDownload.addEventListener("click", function () {
+        var text = "Сборы на субботу — " + satLabel + "\n\n" + allTasks().map(function (item) {
+          return (doneIds[item.id] ? "[x] " : "[ ] ") + item.text + (item.note ? " — " + item.note : "");
+        }).join("\n") + "\n";
+        downloadFile("vyhodnye-60km-sbory.txt", text, "text/plain;charset=utf-8");
+        toast("Список сборов скачан");
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
